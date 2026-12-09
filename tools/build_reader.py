@@ -36,7 +36,7 @@ def export_panel(frame, width=1200):
     return dst.name
 
 
-def export_video(frame, src, ss=None, t=None):
+def export_video(frame, src, ss=None, t=None, fit=False):
     dst = OUT / f"v{fid(frame)}.mp4"
     poster = OUT / f"p{fid(frame)}.jpg"
     if not dst.exists():
@@ -46,7 +46,8 @@ def export_video(frame, src, ss=None, t=None):
         cmd += ["-i", str(src)]
         if t is not None:
             cmd += ["-t", str(t)]
-        cmd += ["-an", "-vf", "scale=1280:720,setsar=1", "-c:v", "libx264", "-crf", "27", "-preset", "slow",
+        vf = "scale='min(960,iw)':-2,setsar=1" if fit else "scale=1280:720,setsar=1"
+        cmd += ["-an", "-vf", vf, "-c:v", "libx264", "-crf", "27", "-preset", "slow",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dst)]
         subprocess.run(cmd, check=True)
     if not poster.exists():
@@ -81,6 +82,11 @@ def dims(name):
 
 
 def panel(frame, items, cls="panel"):
+    if frame.endswith("m"):  # a moving panel: a short looping clip that sits in the layout like a still
+        v, pn = export_video(frame, VIDEOS / f"{frame}.mp4", fit=True)
+        w, h = dims(pn)
+        return (f'<figure class="{cls} mot"><video src="{v}" poster="{pn}" width="{w}" height="{h}" muted playsinline '
+                f'preload="none" aria-label="Moving panel {e(frame)}"></video>{letters(items)}</figure>')
     name = export_panel(frame)
     w, h = dims(name)
     return (f'<figure class="{cls}"><img src="{name}" width="{w}" height="{h}" loading="lazy" decoding="async" '
@@ -124,8 +130,10 @@ MOODS = {
     "ep4": {"0": "muffled", "1": "full", "2": "low", "3": "full", "4": "low", "5": "full", "6": "low", "7": "full"},
     "ep5": {"0": "full", "1": "low", "3": "muffled", "4": "full", "6": "low", "7": "low"},
     "ep6": {"0": "quiet", "1": "low", "2": "full", "3": "muffled", "4": "low", "5": "full"},
+    # ep7 has four music tracks: a desert trek, b campfire, c the pillars, d the army
+    "ep7": {"0": "a:full", "1": "a:low", "2": "b:full", "3": "c:low", "4": "c:full", "6": "d:low"},
 }.get(EP, {})
-FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}}.get(EP, {})
+FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}}.get(EP, {})
 _last_mood = [None]
 
 
@@ -134,6 +142,9 @@ def mood_attr(payload):
     m = FRAME_MOODS.get(frame) or MOODS.get(frame.split(".")[0])
     if m and m != _last_mood[0]:
         _last_mood[0] = m
+        if ":" in m:  # "b:full" = switch to music track b at the "full" setting
+            tr, m = m.split(":", 1)
+            return f' data-mood="{m}" data-track="{tr}"'
         return f' data-mood="{m}"'
     return ""
 
@@ -302,7 +313,7 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="rays"></div><div class="dots"></div><div class="dots w"></div><div class="shade"></div></div>
-<audio id="bed" src="music.mp3" loop preload="none"></audio>
+%%BEDS%%
 <div class="prog" id="prog" aria-hidden="true"></div>
 <button class="sound" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
 <main class="col">
@@ -325,6 +336,8 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   var vids = [].slice.call(document.querySelectorAll(".vid"));
   var bed = document.getElementById("bed"), sb = document.getElementById("sound-toggle");
   var soundOn = false;
+  var tracks = {}, cur = "a";
+  [].slice.call(document.querySelectorAll("audio.bed")).forEach(function(a){ tracks[a.getAttribute("data-track")] = {el:a, g:null}; });
 
   /* ---- music: one bed, shaped by scroll mood points and ducked right down while a clip plays ---- */
   var BED = 0.34;
@@ -334,11 +347,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(ctx || !AC) return;
     try{
       ctx = new AC();
-      var src = ctx.createMediaElementSource(bed);
       lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 20000; lp.Q.value = 0.4;
-      gain = ctx.createGain(); gain.gain.value = 0;
-      src.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
-      bed.volume = 1;
+      lp.connect(ctx.destination);
+      Object.keys(tracks).forEach(function(k){
+        var t = tracks[k], src = ctx.createMediaElementSource(t.el);
+        t.g = ctx.createGain(); t.g.gain.value = 0; src.connect(t.g); t.g.connect(lp); t.el.volume = 1;
+      });
+      gain = true;
     }catch(err){ ctx = null; gain = null; lp = null; }
   }
   function clipBusy(){
@@ -347,16 +362,24 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   function mix(){
     var m = MOODS[mood] || MOODS.full, busy = clipBusy();
     var target = soundOn ? BED * m[0] * (busy ? 0.05 : 1) : 0;
+    if(!tracks[cur]) cur = "a";
     if(gain){
       var t = ctx.currentTime;
-      gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(target, t, busy ? 0.22 : 0.7);
+      Object.keys(tracks).forEach(function(k){
+        var g = tracks[k].g.gain, v = (k === cur) ? target : 0;
+        g.cancelScheduledValues(t); g.setTargetAtTime(v, t, busy ? 0.22 : (k === cur ? 0.9 : 0.7));
+      });
       lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(m[1], t, 0.6);
     } else {
       clearInterval(ramp);
       ramp = setInterval(function(){
-        var d = target - bed.volume, step = busy ? 0.03 : 0.012;
-        if(Math.abs(d) <= step){ bed.volume = target; clearInterval(ramp); return; }
-        bed.volume = Math.max(0, Math.min(1, bed.volume + (d > 0 ? step : -step)));
+        var done = true;
+        Object.keys(tracks).forEach(function(k){
+          var el = tracks[k].el, v = (k === cur) ? target : 0, d = v - el.volume, step = busy ? 0.03 : 0.012;
+          if(Math.abs(d) <= step){ el.volume = v; }
+          else { el.volume = Math.max(0, Math.min(1, el.volume + (d > 0 ? step : -step))); done = false; }
+        });
+        if(done) clearInterval(ramp);
       }, 40);
     }
   }
@@ -368,12 +391,16 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(soundOn){
       initAudio();
       if(ctx && ctx.state === "suspended"){ ctx.resume(); }
-      if(!gain){ bed.volume = 0; }
-      var bp = bed.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      Object.keys(tracks).forEach(function(k){
+        var el = tracks[k].el;
+        if(!gain){ el.volume = 0; }
+        var bp = el.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      });
       mix();
     } else {
       mix();
-      setTimeout(function(){ if(!soundOn) bed.pause(); }, 900);
+      [].slice.call(document.querySelectorAll(".mot video")).forEach(function(v){ v.muted = true; });
+      setTimeout(function(){ if(!soundOn) Object.keys(tracks).forEach(function(k){ tracks[k].el.pause(); }); }, 900);
     }
   });
 
@@ -417,6 +444,29 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     vids.forEach(function(f){ io.observe(f); });
   }
 
+  /* ---- moving panels: loop while in view; their sound plays once, the first time through ---- */
+  var mots = [].slice.call(document.querySelectorAll(".mot"));
+  mots.forEach(function(fig){
+    var v = fig.querySelector("video");
+    v.addEventListener("ended", function(){
+      fig.dataset.heard = "1"; v.muted = true; v.loop = true;
+      var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+    });
+  });
+  if(hasIO){
+    var mio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var fig = en.target, v = fig.querySelector("video");
+        if(en.isIntersecting && en.intersectionRatio > 0.45 && !still){
+          v.muted = !(soundOn && fig.dataset.heard !== "1"); v.volume = 0.8;
+          var p = v.play();
+          if(p && p.catch){ p.catch(function(){ v.muted = true; var q = v.play(); if(q && q.catch){ q.catch(function(){}); } }); }
+        } else { v.pause(); }
+      });
+    }, {threshold:[0,0.45,1]});
+    mots.forEach(function(f){ mio.observe(f); });
+  }
+
   /* ---- scroll: reveal panels, float lettering, parallax wide shots, mood points, progress bar ---- */
   var panels = [].slice.call(document.querySelectorAll(".set .panel")), bands = [].slice.call(document.querySelectorAll(".set.band"));
   var moodMarks = [].slice.call(document.querySelectorAll("[data-mood]")), live = [];
@@ -444,11 +494,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
       var pv = ((r.top + r.height / 2) - vh / 2) / vh;
       live[i].style.setProperty("--p", Math.max(-1, Math.min(1, pv)).toFixed(3));
     }
-    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full";
+    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full", tr = "a";
     for(var j = 0; j < moodMarks.length; j++){
-      if(moodMarks[j].getBoundingClientRect().top < vh * 0.62) m = moodMarks[j].getAttribute("data-mood"); else break;
+      if(j === 0 || moodMarks[j].getBoundingClientRect().top < vh * 0.62){
+        m = moodMarks[j].getAttribute("data-mood"); tr = moodMarks[j].getAttribute("data-track") || tr;
+      } else break;
     }
-    if(m !== mood){ mood = m; document.body.setAttribute("data-mood", m); mix(); }
+    if(m !== mood || tr !== cur){ mood = m; cur = tr; document.body.setAttribute("data-mood", m); mix(); }
   }
   function onScroll(){ if(!ticking){ ticking = true; (window.requestAnimationFrame || setTimeout)(frame, 16); } }
   window.addEventListener("scroll", onScroll, {passive:true});
@@ -484,6 +536,8 @@ EPISODES = {
             "OVERTIME Episode 5 is a vertical-scroll webtoon and the season finale. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. A welder, a scientist and a gym trainer break out of their cells with new powers, interrupt an armoured villain crowning himself on live television, beat him by working together, and go back to work on Monday. Also called a web comic or motion comic."),
     "ep6": ("1 · Season 2", "The mill is automated overnight, an orangutan in a tailcoat arrives with three job offers, and a weld on Cal's bench starts pointing west. Scroll down to read. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
             "OVERTIME season 2 episode 1 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. A billionaire with a mannequin head automates a mill town, his orangutan butler offers three friends jobs, and a glowing weld leads them west toward a desert where an elephant general is waiting. Also called a web comic or motion comic."),
+    "ep7": ("2 · Season 2", "The weld leads three friends into a desert of giant stone shapes, a riddle carved into pillars, and a butler who is far too helpful. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
+            "OVERTIME season 2 episode 2 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends cross a desert of giant geometric stones, solve a riddle with an orangutan butler, see a floating crystal octahedron, and are surrounded by an elephant general's army. Also called a web comic or motion comic."),
 }
 if EP in EPISODES:
     num, log, meta = EPISODES[EP]
@@ -498,6 +552,11 @@ _nav = f'<a href="{_up}">All episodes</a>'
 if (ROOT / f"ep{_n + 1}" / "reader").exists():
     _nav += f'<a class="next" href="{_up}ep{_n + 1}/reader/">Next episode</a>'
 PAGE = PAGE.replace("%%NAV%%", _nav)
+_beds = '<audio id="bed" class="bed" data-track="a" src="music.mp3" loop preload="none"></audio>'
+for _k in "bcd":
+    if (OUT / f"music_{_k}.mp3").exists():
+        _beds += f'\n<audio class="bed" data-track="{_k}" src="music_{_k}.mp3" loop preload="none"></audio>'
+PAGE = PAGE.replace("%%BEDS%%", _beds)
 (OUT / "index.html").write_text(PAGE.replace("%%BODY%%", "\n".join(body)), encoding="utf-8")
 files = sorted(OUT.iterdir())
 print(len(files), "files,", round(sum(f.stat().st_size for f in files) / 1e6, 1), "MB")

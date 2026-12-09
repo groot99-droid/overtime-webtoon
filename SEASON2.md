@@ -31,8 +31,22 @@ and it starts pulling toward the desert. Mill Falls is also first on Meme Man's 
 Riddle (draft): *"I am worth nothing kept and everything spent. What am I?"* Answer: work done for someone else. The crystal
 cannot be extracted, only earned, which is why Meme Man can never use it.
 
-## Open decisions for the owner
-1. **Power-up look.** The key scene shows spiky gold hair, gold flame aura and lightning, which reads as a specific famous anime transformation. A video filter already refused one season-1 clip on copyright grounds, and the site is public. Proposed: keep the scene, change the look to our own (violet-white crystal light, hair blown back, eyes glowing), matching the crystal in season 1.
-2. **Meme imagery.** The boards use recognisable internet memes: the mannequin-head character and "stonks", a cartoon frog, a Shiba dog, and banners and a council seat showing realistic men's faces. Some meme subjects are real people, and the frog is a copyrighted character whose owner enforces it. Proposed: keep Meme Man as drawn on his sheet, drop "stonks" wording only if you want to be extra safe, and replace the council's other members and the banner face with original rich-villain designs.
-3. **Budget.** Season 1 cost about 230 credits an episode. Five episodes at the same 500-credit cap each is the proposal.
-4. **Villain's wording.** The master plan says "eliminate the weak and impoverished". In the comic it will stay cartoon-villain talk and nothing is shown being done to anyone.
+## Owner decisions (2026-12-09)
+1. **Budget:** 1,700 credits for the five episodes.
+2. **Meme faces stay.** The council members and the banner face are kept as on the owner's boards.
+3. **The power-up stays, and moves.** The gold-aura, spiky-hair power-up happens at the **end of episode 4**, and the owner's
+   power-up picture was a placeholder for it. It is triggered when the three realise that everything they hold dear is about
+   to be destroyed. That realisation runs through **flashbacks that continue the ones in season 1 episode 4**: Cal's father and
+   the shop, Theo's professor and the notebook, Bastien's old trainer and the kid in the red shirt.
+4. **Episode 5 is an anime-style fight.** Claude's pick on what that means: the characters stay photoreal, and the staging goes
+   full anime: speed lines, impact frames, afterimages, aura flares, beam clashes, held poses.
+5. **In-story name.** Claude's pick: the characters call the power-up "going overtime", so the title pays off. The lettering
+   never uses the name of the anime it is borrowed from.
+
+## Revised episodes 4 and 5
+| Ep | Title | What happens | Key video moments |
+|---|---|---|---|
+| 4 | Everything They Hold Dear | Handcuffs on the citadel stairs. Meme Man shows the liquidation list: Mill Falls is first. Each hero flashes back to the person who made him (continuing S1E4) and then sees what the plan does to that person: the shop bulldozed, the lab shuttered, the gym sold. The Octahedron above the hall answers. Chains snap. Gold. | Meme Man on the stairs; the liquidation map lighting up; the Octahedron flaring; the power-up |
+| 5 | Overtime | The anime-style fight: three against Elephantus's army, then Orang, then Meme Man. The riddle is answered by spending the power, not keeping it. | The opening charge; a beam clash; the citadel's lights going out |
+
+Episodes 2 and 3 are unchanged.
