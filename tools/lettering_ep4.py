@@ -37,7 +37,7 @@ SETS = [
               ("3.5b", [])]),
     ("cin", [("4.1", [(C, "tc", "He took the notebook to the one professor who answered his email.")])]),
     ("grid", [("4.2a", [(S, "tl", "You burned a hole in a desk.")]),
-              ("4.2b", [(S, "bl", "This is the good part, Mr Marchetti. Most people throw this part away.")])]),
+              ("4.2b", [(S, "bl", "The good part, Mr Marchetti. Most people throw it away.")])]),
 
     ("band", "Bastien, age 15"),
     ("cin", [("5.1", [(C, "tc", "Bastien Leroux was the smallest kid Mill Falls High ever let on the team.")])]),
@@ -57,10 +57,10 @@ SETS = [
     ("cin", [("7.1", [(C, "tl", "Then Cal knocked on the wall.")])]),
     ("grid", [("7.2a", [(X, "br", "TOK TOK")]),
               ("7.2b", [("small", "bl", "tok. tok. tok.")]),
-              ("7.2c", [(S, "br", "Ha! We are terrible at this.")])]),
+              ("7.2c", [(S, "br", "Ha! We are terrible at prison.")])]),
     ("grid", [("7.3a", [(C, "tl", "“Take this. Don't ask what it does.”")]),
               ("7.3b", [(S, "bl", "…guys?")])]),
-    ("vid", [("7.4v", [(X, "tc", "VMMMMMM")])]),
+    ("vid", [("7.4v", [(X, "tc", "VMMMMMM"), (C, "bl", "It answers anyone who asks. Cal had knocked first.")])]),
     ("cin", [("7.5", [(S, "bc", "Round two.")])]),
     ("band", "End of episode 4"),
 ]

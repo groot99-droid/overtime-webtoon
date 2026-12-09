@@ -149,7 +149,7 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="rays"></div><div class="dots"></div><div class="dots w"></div><div class="shade"></div></div>
-<audio id="bed" src="music.mp3" loop preload="none"></audio>
+<audio id="bed" class="bed" data-track="a" src="music.mp3" loop preload="none"></audio>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <button class="sound" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
 <main class="col">
@@ -162,11 +162,11 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 <section class="set cin"><figure class="panel vid"><video src="v0_2v.mp4" poster="p0_2v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 0.2v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx bc">GRRRRAAAAHH</p></figure></section>
 <section class="set grid"><div class="row full"><figure class="panel framed"><img src="p0_3a.jpg" width="1200" height="375" loading="lazy" decoding="async" alt="Panel 0.3a"><p class="l say br">Ready.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p0_3b.jpg" width="1200" height="410" loading="lazy" decoding="async" alt="Panel 0.3b"><p class="l say bl">Not ready.</p></figure><figure class="panel framed"><img src="p0_3c.jpg" width="1200" height="383" loading="lazy" decoding="async" alt="Panel 0.3c"><p class="l say br">Go anyway.</p></figure></div></section>
 <section class="set band"><p>Six hours earlier</p></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_1a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 1.1a"><p class="l cap tl">Cal Rourke. Fabricator. If it&#x27;s metal, he can fix it. If it isn&#x27;t, he&#x27;ll weld it until it is.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_1b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.1b"><p class="l say tr">Two thou over. Again.</p></figure><figure class="panel framed"><img src="p1_1c.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 1.1c"><p class="l cap bl">Shift ends at six. He has never left at six.</p><p class="l sfx tl">FZZT</p></figure></div></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_2a.jpg" width="1200" height="592" loading="lazy" decoding="async" alt="Panel 1.2a"><p class="l cap tl">Theo Marchetti. Third-year PhD. Officially studying “resonant fluid lattices.”</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_2b.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Panel 1.2b"><p class="l cap tl">Unofficially, nobody knows what this is. Including Theo.</p></figure><figure class="panel framed"><img src="p1_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.2c"><p class="l say bl">That number shouldn&#x27;t exist.</p></figure></div></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_3a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 1.3a"><p class="l cap bl">Bastien Leroux. Personal trainer. Fourteen personal records this year. Zero chill.</p><p class="l sfx tr">HNNGH!</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_3b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.3b"><p class="l sfx tl">POFF</p></figure><figure class="panel framed"><img src="p1_3c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.3c"><div class="l chat tl"><span class="msg"><b>Cal</b>beers at 7?</span><span class="msg"><b>Bastien</b>obviously</span><span class="msg"><b>Theo</b>maybe</span></div></figure></div></section>
-<section class="set cin"><figure class="panel vid"><video src="v1_4v.mp4" poster="p1_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 1.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l cap tl">6:42 PM. The lab was empty. The flask wasn&#x27;t finished.</p><p class="l small br">hmmmmmm</p></figure></section>
-<section class="set cin" data-mood="full"><figure class="panel"><img src="p2_1.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 2.1"><p class="l say bc">To Friday!</p><p class="l sfx tl">CLINK!</p></figure></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_1a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 1.1a"><p class="l cap tl">Cal Rourke. Fabricator. Metal, he fixes. Not metal, he welds until it is.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_1b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.1b"><p class="l say tr">Two thou over. Again.</p></figure><figure class="panel framed"><img src="p1_1c.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 1.1c"><p class="l cap bl">Shift ends at six. He has never left at six.</p><p class="l sfx tl">FZZT</p></figure></div></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_2a.jpg" width="1200" height="592" loading="lazy" decoding="async" alt="Panel 1.2a"><p class="l cap tl">Theo Marchetti. Third-year PhD. Officially studying “resonant fluid lattices.”</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_2b.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Panel 1.2b"><p class="l cap tl">Unofficially, nobody knows what this is. Not the grant paying for it. Not Theo.</p></figure><figure class="panel framed"><img src="p1_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.2c"><p class="l say bl">That number shouldn&#x27;t exist.</p></figure></div></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p1_3a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 1.3a"><p class="l cap bl">Bastien Leroux. Personal trainer. Fourteen records this year. Zero rest days.</p><p class="l sfx tr">HNNGH!</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p1_3b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.3b"><p class="l sfx tl">POFF</p></figure><figure class="panel framed"><img src="p1_3c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 1.3c"><div class="l chat tl"><span class="msg"><b>Cal</b>beers at 7?</span><span class="msg"><b>Bastien</b>obviously</span><span class="msg"><b>Theo</b>maybe</span></div></figure></div></section>
+<section class="set cin"><figure class="panel vid"><video src="v1_4v.mp4" poster="p1_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 1.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l cap tl">6:42 PM. The lab was empty. The flask wasn&#x27;t finished. Theo would be back.</p><p class="l small br">hmmmmmm</p></figure></section>
+<section class="set cin" data-mood="full"><figure class="panel"><img src="p2_1.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 2.1"><p class="l say bc">To Friday.</p><p class="l sfx tl">CLINK!</p></figure></section>
 <section class="set grid"><div class="row full"><figure class="panel framed"><img src="p2_2a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 2.2a"><p class="l say bl">Feel that. Go on. Feel it.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p2_2b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 2.2b"><p class="l say bl">Two welds. Your squat rack stops wobbling.</p></figure><figure class="panel framed"><img src="p2_2c.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 2.2c"><p class="l small bl">bzzt bzzt</p></figure></div><div class="row full"><figure class="panel framed"><img src="p2_2d.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 2.2d"><p class="l say bc">Earth to Theo.</p></figure></div></section>
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p2_3a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 2.3a"><p class="l sfx tl">BZZT!</p></figure><figure class="panel framed"><img src="p2_3b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 2.3b"><p class="l say tl">Doing WHAT?</p><p class="l say br">My experiment is… doing something.</p></figure></div></section>
 <section class="set cin"><figure class="panel vid"><video src="v2_4v.mp4" poster="p2_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 2.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx tc">pop · pop · pop-pop-pop</p></figure></section>
@@ -176,19 +176,19 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 <section class="set cin"><figure class="panel"><img src="p3_4.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 3.4"><p class="l say br">That was Dave&#x27;s truck.</p><p class="l sfx tl">HSSSSS</p></figure></section>
 <section class="set grid"><div class="row full"><figure class="panel framed"><img src="p4_1a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 4.1a"><p class="l say bl">M-mom…?</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p4_1b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 4.1b"><p class="l say tl">HEY! UGLY!</p></figure><figure class="panel framed"><img src="p4_1c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 4.1c"><p class="l sfx tl">WHUMP</p></figure></div></section>
 <section class="set cin"><figure class="panel"><img src="p4_2.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 4.2"><p class="l sfx bl">KRAKK</p><p class="l say tr">OOF—</p></figure></section>
-<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p4_3a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 4.3a"><p class="l say tl">BASTIEN!</p></figure><figure class="panel framed"><img src="p4_3b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 4.3b"><p class="l say bl">I&#x27;m good!</p></figure></div></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p5_1a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 5.1a"><p class="l say tl">My shop&#x27;s two blocks away! GO!</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p5_1b.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 5.1b"><p class="l sfx tl">vwummmmm</p></figure><figure class="panel framed"><img src="p5_1c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.1c"><p class="l say bl">Nobody breathe.</p></figure></div></section>
+<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p4_3a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 4.3a"><p class="l say tl">BASTIEN!</p></figure><figure class="panel framed"><img src="p4_3b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 4.3b"><p class="l say bl">I&#x27;m good! It has great form!</p></figure></div></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p5_1a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 5.1a"><p class="l say tl">My shop. Two blocks. GO.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p5_1b.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 5.1b"><p class="l sfx tl">vwummmmm</p></figure><figure class="panel framed"><img src="p5_1c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.1c"><p class="l say bl">Nobody breathe.</p></figure></div></section>
 <section class="set cin"><figure class="panel"><img src="p5_2.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 5.2"><p class="l sfx tc">RRRRATTATTATTA</p></figure></section>
-<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p5_3a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 5.3a"><p class="l say bl">It&#x27;s following the signal. …It&#x27;s following me.</p></figure><figure class="panel framed"><img src="p5_3b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.3b"><p class="l say bl">Then we make it regret that.</p></figure></div></section>
+<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p5_3a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 5.3a"><p class="l say bl">It&#x27;s following the signal. …It&#x27;s following me.</p></figure><figure class="panel framed"><img src="p5_3b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.3b"><p class="l say bl">Good. Saves us looking.</p></figure></div></section>
 <section class="set grid"><div class="row full"><figure class="panel framed"><img src="p6_1a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 6.1a"><p class="l say bl">If my flask can call it, a big enough coil can hurt it.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p6_1b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 6.1b"><p class="l say tr">Tolerances?</p><p class="l say br">Don&#x27;t miss.</p><p class="l sfx bl">SKREEE</p></figure><figure class="panel framed"><img src="p6_1c.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 6.1c"><p class="l say tl">Where do you want the scary batteries?</p></figure></div><div class="row full"><figure class="panel framed"><img src="p6_1d.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 6.1d"><p class="l sfx bl">TSSSSKKK</p></figure></div></section>
 <section class="set cin"><figure class="panel vid"><video src="v6_2v.mp4" poster="p6_2v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 6.2v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx tr">VMMMM-ZZAKK</p></figure></section>
 <section class="set cin"><figure class="panel"><img src="p6_3.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 6.3"><p class="l say tl">Overtime, boys.</p></figure></section>
 <section class="set cin"><figure class="panel"><img src="p7_1.jpg" width="1200" height="2122" loading="lazy" decoding="async" alt="Panel 7.1"><p class="l cap tl">10:58 PM.</p></figure></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p7_2a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 7.2a"><p class="l sfx bl">THOOM · THOOM · THOOM</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p7_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.2b"><p class="l say tl">Come here, big guy.</p></figure><figure class="panel framed"><img src="p7_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2c"><p class="l sfx tl">KRUNCH</p></figure></div></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p7_2a.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 7.2a"><p class="l sfx bl">THOOM · THOOM · THOOM</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p7_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.2b"><p class="l say tl">Come here, big guy. I&#x27;ll spot you.</p></figure><figure class="panel framed"><img src="p7_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2c"><p class="l sfx tl">KRUNCH</p></figure></div></section>
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p7_3a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.3a"><p class="l say tl">THEO! NOW!</p><p class="l sfx br">GRRAAH</p></figure><figure class="panel framed"><img src="p7_3b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.3b"><p class="l say bl loud">CLEAR!</p><p class="l sfx br">ZZZAK</p></figure></div></section>
 <section class="set cin"><figure class="panel vid"><video src="v7_4v.mp4" poster="p7_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 7.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx tc">ZZZRAKKK · CLANG</p></figure></section>
 <section class="set cin"><figure class="panel"><img src="p7_5.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 7.5"><p class="l sfx tl">BOOOOM</p></figure></section>
-<section class="set cin"><figure class="panel vid"><video src="v8_1v.mp4" poster="p8_1v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 8.1v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l say tl">WE DID THAT!</p><p class="l say tr">I can&#x27;t believe that worked.</p></figure></section>
+<section class="set cin"><figure class="panel vid"><video src="v8_1v.mp4" poster="p8_1v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 8.1v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l say tl">WE DID THAT!</p><p class="l say tr">That worked. That shouldn&#x27;t have worked.</p></figure></section>
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p8_2a.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 8.2a"><p class="l say tr">Same time next Friday?</p></figure><figure class="panel framed"><img src="p8_2b.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 8.2b"><p class="l say bl">Obviously.</p><p class="l say br">Absolutely not.</p></figure></div></section>
 <section class="set grid" data-mood="low"><div class="row pair two"><figure class="panel framed"><img src="p9_1a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 9.1a"><p class="l say tr">Theo. Why is your pocket glowing?</p></figure><figure class="panel framed"><img src="p9_1b.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Panel 9.1b"><p class="l say bl">…I may have brought the flask.</p><p class="l sfx tl">FWOOSH</p></figure></div></section>
 <section class="set cin"><figure class="panel"><img src="p9_2.jpg" width="1200" height="2122" loading="lazy" decoding="async" alt="Panel 9.2"><p class="l sfx bc">VWOOOOOOMMMM</p></figure></section>
@@ -207,6 +207,8 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   var vids = [].slice.call(document.querySelectorAll(".vid"));
   var bed = document.getElementById("bed"), sb = document.getElementById("sound-toggle");
   var soundOn = false;
+  var tracks = {}, cur = "a";
+  [].slice.call(document.querySelectorAll("audio.bed")).forEach(function(a){ tracks[a.getAttribute("data-track")] = {el:a, g:null}; });
 
   /* ---- music: one bed, shaped by scroll mood points and ducked right down while a clip plays ---- */
   var BED = 0.34;
@@ -216,11 +218,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(ctx || !AC) return;
     try{
       ctx = new AC();
-      var src = ctx.createMediaElementSource(bed);
       lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 20000; lp.Q.value = 0.4;
-      gain = ctx.createGain(); gain.gain.value = 0;
-      src.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
-      bed.volume = 1;
+      lp.connect(ctx.destination);
+      Object.keys(tracks).forEach(function(k){
+        var t = tracks[k], src = ctx.createMediaElementSource(t.el);
+        t.g = ctx.createGain(); t.g.gain.value = 0; src.connect(t.g); t.g.connect(lp); t.el.volume = 1;
+      });
+      gain = true;
     }catch(err){ ctx = null; gain = null; lp = null; }
   }
   function clipBusy(){
@@ -229,16 +233,24 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   function mix(){
     var m = MOODS[mood] || MOODS.full, busy = clipBusy();
     var target = soundOn ? BED * m[0] * (busy ? 0.05 : 1) : 0;
+    if(!tracks[cur]) cur = "a";
     if(gain){
       var t = ctx.currentTime;
-      gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(target, t, busy ? 0.22 : 0.7);
+      Object.keys(tracks).forEach(function(k){
+        var g = tracks[k].g.gain, v = (k === cur) ? target : 0;
+        g.cancelScheduledValues(t); g.setTargetAtTime(v, t, busy ? 0.22 : (k === cur ? 0.9 : 0.7));
+      });
       lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(m[1], t, 0.6);
     } else {
       clearInterval(ramp);
       ramp = setInterval(function(){
-        var d = target - bed.volume, step = busy ? 0.03 : 0.012;
-        if(Math.abs(d) <= step){ bed.volume = target; clearInterval(ramp); return; }
-        bed.volume = Math.max(0, Math.min(1, bed.volume + (d > 0 ? step : -step)));
+        var done = true;
+        Object.keys(tracks).forEach(function(k){
+          var el = tracks[k].el, v = (k === cur) ? target : 0, d = v - el.volume, step = busy ? 0.03 : 0.012;
+          if(Math.abs(d) <= step){ el.volume = v; }
+          else { el.volume = Math.max(0, Math.min(1, el.volume + (d > 0 ? step : -step))); done = false; }
+        });
+        if(done) clearInterval(ramp);
       }, 40);
     }
   }
@@ -250,12 +262,16 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(soundOn){
       initAudio();
       if(ctx && ctx.state === "suspended"){ ctx.resume(); }
-      if(!gain){ bed.volume = 0; }
-      var bp = bed.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      Object.keys(tracks).forEach(function(k){
+        var el = tracks[k].el;
+        if(!gain){ el.volume = 0; }
+        var bp = el.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      });
       mix();
     } else {
       mix();
-      setTimeout(function(){ if(!soundOn) bed.pause(); }, 900);
+      [].slice.call(document.querySelectorAll(".mot video")).forEach(function(v){ v.muted = true; });
+      setTimeout(function(){ if(!soundOn) Object.keys(tracks).forEach(function(k){ tracks[k].el.pause(); }); }, 900);
     }
   });
 
@@ -299,6 +315,29 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     vids.forEach(function(f){ io.observe(f); });
   }
 
+  /* ---- moving panels: loop while in view; their sound plays once, the first time through ---- */
+  var mots = [].slice.call(document.querySelectorAll(".mot"));
+  mots.forEach(function(fig){
+    var v = fig.querySelector("video");
+    v.addEventListener("ended", function(){
+      fig.dataset.heard = "1"; v.muted = true; v.loop = true;
+      var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+    });
+  });
+  if(hasIO){
+    var mio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var fig = en.target, v = fig.querySelector("video");
+        if(en.isIntersecting && en.intersectionRatio > 0.45 && !still){
+          v.muted = !(soundOn && fig.dataset.heard !== "1"); v.volume = 0.8;
+          var p = v.play();
+          if(p && p.catch){ p.catch(function(){ v.muted = true; var q = v.play(); if(q && q.catch){ q.catch(function(){}); } }); }
+        } else { v.pause(); }
+      });
+    }, {threshold:[0,0.45,1]});
+    mots.forEach(function(f){ mio.observe(f); });
+  }
+
   /* ---- scroll: reveal panels, float lettering, parallax wide shots, mood points, progress bar ---- */
   var panels = [].slice.call(document.querySelectorAll(".set .panel")), bands = [].slice.call(document.querySelectorAll(".set.band"));
   var moodMarks = [].slice.call(document.querySelectorAll("[data-mood]")), live = [];
@@ -326,11 +365,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
       var pv = ((r.top + r.height / 2) - vh / 2) / vh;
       live[i].style.setProperty("--p", Math.max(-1, Math.min(1, pv)).toFixed(3));
     }
-    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full";
+    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full", tr = "a";
     for(var j = 0; j < moodMarks.length; j++){
-      if(moodMarks[j].getBoundingClientRect().top < vh * 0.62) m = moodMarks[j].getAttribute("data-mood"); else break;
+      if(j === 0 || moodMarks[j].getBoundingClientRect().top < vh * 0.62){
+        m = moodMarks[j].getAttribute("data-mood"); tr = moodMarks[j].getAttribute("data-track") || tr;
+      } else break;
     }
-    if(m !== mood){ mood = m; document.body.setAttribute("data-mood", m); mix(); }
+    if(m !== mood || tr !== cur){ mood = m; cur = tr; document.body.setAttribute("data-mood", m); mix(); }
   }
   function onScroll(){ if(!ticking){ ticking = true; (window.requestAnimationFrame || setTimeout)(frame, 16); } }
   window.addEventListener("scroll", onScroll, {passive:true});

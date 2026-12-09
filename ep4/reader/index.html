@@ -149,7 +149,7 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="rays"></div><div class="dots"></div><div class="dots w"></div><div class="shade"></div></div>
-<audio id="bed" src="music.mp3" loop preload="none"></audio>
+<audio id="bed" class="bed" data-track="a" src="music.mp3" loop preload="none"></audio>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <button class="sound" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
 <main class="col">
@@ -175,7 +175,7 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 <section class="set cin"><figure class="panel vid"><video src="v3_4v.mp4" poster="p3_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 3.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l cap tl">Attempt fifty-four.</p></figure></section>
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p3_5a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 3.5a"><p class="l say bl">…oh.</p></figure><figure class="panel framed"><img src="p3_5b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 3.5b"></figure></div></section>
 <section class="set cin" data-mood="low"><figure class="panel"><img src="p4_1.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 4.1"><p class="l cap tc">He took the notebook to the one professor who answered his email.</p></figure></section>
-<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p4_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 4.2a"><p class="l say tl">You burned a hole in a desk.</p></figure><figure class="panel framed"><img src="p4_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 4.2b"><p class="l say bl">This is the good part, Mr Marchetti. Most people throw this part away.</p></figure></div></section>
+<section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p4_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 4.2a"><p class="l say tl">You burned a hole in a desk.</p></figure><figure class="panel framed"><img src="p4_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 4.2b"><p class="l say bl">The good part, Mr Marchetti. Most people throw it away.</p></figure></div></section>
 <section class="set band"><p>Bastien, age 15</p></section>
 <section class="set cin" data-mood="full"><figure class="panel"><img src="p5_1.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 5.1"><p class="l cap tc">Bastien Leroux was the smallest kid Mill Falls High ever let on the team.</p></figure></section>
 <section class="set grid"><div class="row full"><figure class="panel framed"><img src="p5_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.2a"><p class="l cap bl">He dropped every lift. Every one.</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p5_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 5.2b"></figure><figure class="panel framed"><img src="p5_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 5.2c"><p class="l cap tl">He stayed late, mostly so nobody would see him leave.</p></figure></div></section>
@@ -186,9 +186,9 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p6_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 6.2a"><p class="l say tl">One. Just one. I&#x27;ve got all night.</p></figure><figure class="panel framed"><img src="p6_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 6.2b"><p class="l say bc">I DID ONE!</p></figure></div></section>
 <section class="set band"><p>Now</p></section>
 <section class="set cin" data-mood="full"><figure class="panel"><img src="p7_1.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 7.1"><p class="l cap tl">Then Cal knocked on the wall.</p></figure></section>
-<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p7_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2a"><p class="l sfx br">TOK TOK</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p7_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.2b"><p class="l small bl">tok. tok. tok.</p></figure><figure class="panel framed"><img src="p7_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2c"><p class="l say br">Ha! We are terrible at this.</p></figure></div></section>
+<section class="set grid"><div class="row full"><figure class="panel framed"><img src="p7_2a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2a"><p class="l sfx br">TOK TOK</p></figure></div><div class="row pair"><figure class="panel framed"><img src="p7_2b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.2b"><p class="l small bl">tok. tok. tok.</p></figure><figure class="panel framed"><img src="p7_2c.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.2c"><p class="l say br">Ha! We are terrible at prison.</p></figure></div></section>
 <section class="set grid"><div class="row pair two"><figure class="panel framed"><img src="p7_3a.jpg" width="1200" height="896" loading="lazy" decoding="async" alt="Panel 7.3a"><p class="l cap tl">“Take this. Don&#x27;t ask what it does.”</p></figure><figure class="panel framed"><img src="p7_3b.jpg" width="1200" height="1607" loading="lazy" decoding="async" alt="Panel 7.3b"><p class="l say bl">…guys?</p></figure></div></section>
-<section class="set cin"><figure class="panel vid"><video src="v7_4v.mp4" poster="p7_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 7.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx tc">VMMMMMM</p></figure></section>
+<section class="set cin"><figure class="panel vid"><video src="v7_4v.mp4" poster="p7_4v.jpg" width="1280" height="720" muted playsinline preload="none" aria-label="Video moment 7.4v"></video><button class="play" type="button" aria-label="Play or pause this clip"></button><p class="l sfx tc">VMMMMMM</p><p class="l cap bl">It answers anyone who asks. Cal had knocked first.</p></figure></section>
 <section class="set cin"><figure class="panel"><img src="p7_5.jpg" width="1200" height="679" loading="lazy" decoding="async" alt="Panel 7.5"><p class="l say bc">Round two.</p></figure></section>
 <section class="set band"><p>End of episode 4</p></section>
 <footer>
@@ -204,6 +204,8 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   var vids = [].slice.call(document.querySelectorAll(".vid"));
   var bed = document.getElementById("bed"), sb = document.getElementById("sound-toggle");
   var soundOn = false;
+  var tracks = {}, cur = "a";
+  [].slice.call(document.querySelectorAll("audio.bed")).forEach(function(a){ tracks[a.getAttribute("data-track")] = {el:a, g:null}; });
 
   /* ---- music: one bed, shaped by scroll mood points and ducked right down while a clip plays ---- */
   var BED = 0.34;
@@ -213,11 +215,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(ctx || !AC) return;
     try{
       ctx = new AC();
-      var src = ctx.createMediaElementSource(bed);
       lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 20000; lp.Q.value = 0.4;
-      gain = ctx.createGain(); gain.gain.value = 0;
-      src.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
-      bed.volume = 1;
+      lp.connect(ctx.destination);
+      Object.keys(tracks).forEach(function(k){
+        var t = tracks[k], src = ctx.createMediaElementSource(t.el);
+        t.g = ctx.createGain(); t.g.gain.value = 0; src.connect(t.g); t.g.connect(lp); t.el.volume = 1;
+      });
+      gain = true;
     }catch(err){ ctx = null; gain = null; lp = null; }
   }
   function clipBusy(){
@@ -226,16 +230,24 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
   function mix(){
     var m = MOODS[mood] || MOODS.full, busy = clipBusy();
     var target = soundOn ? BED * m[0] * (busy ? 0.05 : 1) : 0;
+    if(!tracks[cur]) cur = "a";
     if(gain){
       var t = ctx.currentTime;
-      gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(target, t, busy ? 0.22 : 0.7);
+      Object.keys(tracks).forEach(function(k){
+        var g = tracks[k].g.gain, v = (k === cur) ? target : 0;
+        g.cancelScheduledValues(t); g.setTargetAtTime(v, t, busy ? 0.22 : (k === cur ? 0.9 : 0.7));
+      });
       lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(m[1], t, 0.6);
     } else {
       clearInterval(ramp);
       ramp = setInterval(function(){
-        var d = target - bed.volume, step = busy ? 0.03 : 0.012;
-        if(Math.abs(d) <= step){ bed.volume = target; clearInterval(ramp); return; }
-        bed.volume = Math.max(0, Math.min(1, bed.volume + (d > 0 ? step : -step)));
+        var done = true;
+        Object.keys(tracks).forEach(function(k){
+          var el = tracks[k].el, v = (k === cur) ? target : 0, d = v - el.volume, step = busy ? 0.03 : 0.012;
+          if(Math.abs(d) <= step){ el.volume = v; }
+          else { el.volume = Math.max(0, Math.min(1, el.volume + (d > 0 ? step : -step))); done = false; }
+        });
+        if(done) clearInterval(ramp);
       }, 40);
     }
   }
@@ -247,12 +259,16 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     if(soundOn){
       initAudio();
       if(ctx && ctx.state === "suspended"){ ctx.resume(); }
-      if(!gain){ bed.volume = 0; }
-      var bp = bed.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      Object.keys(tracks).forEach(function(k){
+        var el = tracks[k].el;
+        if(!gain){ el.volume = 0; }
+        var bp = el.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      });
       mix();
     } else {
       mix();
-      setTimeout(function(){ if(!soundOn) bed.pause(); }, 900);
+      [].slice.call(document.querySelectorAll(".mot video")).forEach(function(v){ v.muted = true; });
+      setTimeout(function(){ if(!soundOn) Object.keys(tracks).forEach(function(k){ tracks[k].el.pause(); }); }, 900);
     }
   });
 
@@ -296,6 +312,29 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
     vids.forEach(function(f){ io.observe(f); });
   }
 
+  /* ---- moving panels: loop while in view; their sound plays once, the first time through ---- */
+  var mots = [].slice.call(document.querySelectorAll(".mot"));
+  mots.forEach(function(fig){
+    var v = fig.querySelector("video");
+    v.addEventListener("ended", function(){
+      fig.dataset.heard = "1"; v.muted = true; v.loop = true;
+      var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+    });
+  });
+  if(hasIO){
+    var mio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var fig = en.target, v = fig.querySelector("video");
+        if(en.isIntersecting && en.intersectionRatio > 0.45 && !still){
+          v.muted = !(soundOn && fig.dataset.heard !== "1"); v.volume = 0.8;
+          var p = v.play();
+          if(p && p.catch){ p.catch(function(){ v.muted = true; var q = v.play(); if(q && q.catch){ q.catch(function(){}); } }); }
+        } else { v.pause(); }
+      });
+    }, {threshold:[0,0.45,1]});
+    mots.forEach(function(f){ mio.observe(f); });
+  }
+
   /* ---- scroll: reveal panels, float lettering, parallax wide shots, mood points, progress bar ---- */
   var panels = [].slice.call(document.querySelectorAll(".set .panel")), bands = [].slice.call(document.querySelectorAll(".set.band"));
   var moodMarks = [].slice.call(document.querySelectorAll("[data-mood]")), live = [];
@@ -323,11 +362,13 @@ body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
       var pv = ((r.top + r.height / 2) - vh / 2) / vh;
       live[i].style.setProperty("--p", Math.max(-1, Math.min(1, pv)).toFixed(3));
     }
-    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full";
+    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full", tr = "a";
     for(var j = 0; j < moodMarks.length; j++){
-      if(moodMarks[j].getBoundingClientRect().top < vh * 0.62) m = moodMarks[j].getAttribute("data-mood"); else break;
+      if(j === 0 || moodMarks[j].getBoundingClientRect().top < vh * 0.62){
+        m = moodMarks[j].getAttribute("data-mood"); tr = moodMarks[j].getAttribute("data-track") || tr;
+      } else break;
     }
-    if(m !== mood){ mood = m; document.body.setAttribute("data-mood", m); mix(); }
+    if(m !== mood || tr !== cur){ mood = m; cur = tr; document.body.setAttribute("data-mood", m); mix(); }
   }
   function onScroll(){ if(!ticking){ ticking = true; (window.requestAnimationFrame || setTimeout)(frame, 16); } }
   window.addEventListener("scroll", onScroll, {passive:true});

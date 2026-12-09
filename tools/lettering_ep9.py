@@ -10,7 +10,7 @@ C, S, X = "cap", "say", "sfx"
 SETS = [
     ("vid", [("0.1v", [(C, "tl", "The Golden Citadel. Nobody offered them a chair.")])]),
     ("grid", [("0.2a", [(C, "tl", "Three sets of handcuffs. One very long staircase.")]),
-              ("0.2b", [(S, "bl", "These are cheap cuffs.")]),
+              ("0.2b", [(S, "bl", "Cheap cuffs. Pot metal.")]),
               ("0.2c", [(S, "tl", "Mind the marble. It is worth more than your town.")])]),
     ("cin", [("0.3m", [(C, "bl", "It hung where a chandelier should be.")])]),
     ("cin", [("1.1", [(S, "br", "You break things. I buy things. Guess which one lasts.")])]),
@@ -64,7 +64,7 @@ SETS = [
               ("6.2c", [(S, "bl", "Not one of them.")])]),
     ("cin", [("6.3m", [(C, "bl", "Worth nothing kept. Everything spent.")])]),
     ("grid", [("6.4a", [(S, "bl", "Orang. Why is it doing that?")]),
-              ("6.4b", [(S, "bl", "I believe, sir, it has chosen.")])]),
+              ("6.4b", [(S, "bl", "They asked, sir. For someone else. You only bought it.")])]),
     ("vid", [("6.5v", [(X, "tl", "KRAK!")])]),
     ("cin", [("6.6m", [(X, "tl", "FWOOOOM")])]),
     ("grid", [("6.7a", [(C, "tl", "Somewhere, a clock ran past five.")]),
