@@ -94,7 +94,7 @@ def video(frame, items):
         v, p = export_video(frame, CLIP, ss=5, t=5)
     else:
         v, p = export_video(frame, VIDEOS / f"{frame}.mp4")
-    return (f'<figure class="panel vid"><video src="{v}" poster="{p}" width="1280" height="720" muted loop playsinline '
+    return (f'<figure class="panel vid"><video src="{v}" poster="{p}" width="1280" height="720" muted playsinline '
             f'preload="none" aria-label="Video moment {e(frame)}"></video>'
             f'<button class="play" type="button" aria-label="Play or pause this clip"></button>{letters(items)}</figure>')
 
@@ -115,16 +115,38 @@ def grid(frames):
     return "".join(rows)
 
 
+# Music mood by scene number: the music fades to this setting as the scene scrolls into view.
+# full = normal, low = quieter, quiet = soft and slightly dulled, muffled = heard through a wall, silent = off.
+MOODS = {
+    "ep1": {"0": "low", "1": "low", "2": "full", "9": "low"},
+    "ep2": {"0": "full", "2": "low", "3": "full", "5": "low", "6": "muffled", "7": "quiet"},
+    "ep3": {"0": "low", "1": "muffled", "2": "low", "3": "full", "5": "muffled", "6": "full", "7": "quiet"},
+    "ep4": {"0": "muffled", "1": "full", "2": "low", "3": "full", "4": "low", "5": "full", "6": "low", "7": "full"},
+    "ep5": {"0": "full", "1": "low", "3": "muffled", "4": "full", "6": "low", "7": "low"},
+}.get(EP, {})
+FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}}.get(EP, {})
+_last_mood = [None]
+
+
+def mood_attr(payload):
+    frame = payload[0][0]
+    m = FRAME_MOODS.get(frame) or MOODS.get(frame.split(".")[0])
+    if m and m != _last_mood[0]:
+        _last_mood[0] = m
+        return f' data-mood="{m}"'
+    return ""
+
+
 body = []
 for kind, payload in SETS:
     if kind == "cin":
-        body.append(f'<section class="set cin">{panel(*payload[0])}</section>')
+        body.append(f'<section class="set cin"{mood_attr(payload)}>{panel(*payload[0])}</section>')
     elif kind == "vid":
-        body.append(f'<section class="set cin">{video(*payload[0])}</section>')
+        body.append(f'<section class="set cin"{mood_attr(payload)}>{video(*payload[0])}</section>')
     elif kind == "row3":
-        body.append('<section class="set grid"><div class="row three">' + "".join(panel(*f, cls="panel framed") for f in payload) + "</div></section>")
+        body.append(f'<section class="set grid"{mood_attr(payload)}><div class="row three">' + "".join(panel(*f, cls="panel framed") for f in payload) + "</div></section>")
     elif kind == "grid":
-        body.append(f'<section class="set grid">{grid(payload)}</section>')
+        body.append(f'<section class="set grid"{mood_attr(payload)}>{grid(payload)}</section>')
     else:
         body.append(f'<section class="set band"><p>{e(payload)}</p></section>')
 
@@ -229,11 +251,58 @@ header.title .log{margin:18px 0 0;max-width:34em;font-size:17px;line-height:1.45
 .sound:focus-visible{outline:3px solid var(--arc);outline-offset:3px}
 footer{padding:16px 20px;margin:0 clamp(10px,3cqw,24px) 72px;background:#000;border:3px solid var(--paper);color:var(--muted);font-size:15px;line-height:1.5}
 footer p{margin:0 0 6px;max-width:40em}
+footer .nav{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px;max-width:none}
+footer .nav a{font:400 20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--type);
+  background:var(--paper);border:3px solid var(--type);box-shadow:4px 4px 0 var(--hazard);padding:.55em .8em .5em}
+footer .nav a.next{background:var(--hazard)}
+footer .nav a:focus-visible{outline:3px solid var(--arc);outline-offset:3px}
+
+/* reading progress */
+.prog{position:fixed;left:0;top:0;height:5px;width:100%;background:var(--hazard);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+
+/* backdrop follows the music mood */
+.bg .shade{transition:background 1.4s ease}
+body[data-mood="full"] .bg .shade{background:rgba(0,0,0,.30)}
+body[data-mood="low"] .bg .shade{background:rgba(0,0,0,.50)}
+body[data-mood="quiet"] .bg .shade{background:rgba(0,0,0,.64)}
+body[data-mood="muffled"] .bg .shade{background:rgba(0,0,0,.76)}
+body[data-mood="silent"] .bg .shade{background:rgba(0,0,0,.9)}
+
+/* depth: panels rise off the page as they scroll in, lettering floats above the art */
+.set{perspective:1100px}
+.set.cin .panel{overflow:hidden}
+.js .rv{opacity:0;transform:translateY(56px) rotateX(16deg) scale(.93);transform-origin:50% 100%;
+  transition:opacity .45s ease,transform .75s cubic-bezier(.2,.9,.25,1.12),box-shadow .75s ease}
+.js .row.pair>.rv:nth-child(1){transform:translate(-34px,44px) rotateY(18deg) rotateX(8deg) scale(.93)}
+.js .row.pair>.rv:nth-child(2){transform:translate(34px,44px) rotateY(-18deg) rotateX(8deg) scale(.93);transition-delay:.12s}
+.js .row.three>.rv:nth-child(2){transition-delay:.12s}
+.js .row.three>.rv:nth-child(3){transition-delay:.24s}
+.js .row>.rv.in:nth-child(n),.js .rv.in{opacity:1;transform:none}
+.js .panel.framed.in{box-shadow:0 10px 30px rgba(0,0,0,.6),10px 12px 0 rgba(0,0,0,.55)}
+.js .panel.framed.tilt{transition:transform .12s linear,box-shadow .2s ease;box-shadow:0 26px 50px rgba(0,0,0,.7),16px 20px 0 rgba(0,0,0,.5);z-index:4}
+.js .set.cin .panel>img{scale:1.1;translate:0 calc(var(--p,0) * -3.6%)}
+.js .rv .l{opacity:0;scale:.55;translate:0 calc(var(--p,0) * -12px);
+  transition:opacity .28s ease .38s,scale .5s cubic-bezier(.2,1.7,.4,1) .38s}
+.js .rv .l+.l{transition-delay:.62s}
+.js .rv .sfx{scale:2;translate:0 calc(var(--p,0) * -26px);transition:opacity .16s ease .3s,scale .42s cubic-bezier(.2,1.5,.3,1) .3s}
+.js .rv.in .l{opacity:1;scale:1}
+.js .set.band p{opacity:0;scale:1.35;letter-spacing:.5em;transition:opacity .5s ease,scale .8s cubic-bezier(.2,.9,.25,1),letter-spacing .8s cubic-bezier(.2,.9,.25,1)}
+.js .set.band.in p{opacity:1;scale:1;letter-spacing:.08em}
+.js header.title h1{translate:0 calc(var(--hp,0) * 46px);scale:calc(1 - var(--hp,0) * .12);transform-origin:0 50%}
+.js .vid.done video{filter:saturate(.75) brightness(.8);transition:filter .6s ease}
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .row.pair>.rv:nth-child(1),.js .row.pair>.rv:nth-child(2){opacity:1;transform:none;transition:none}
+  .js .rv .l,.js .rv .sfx{opacity:1;scale:1;translate:none;transition:none}
+  .js .set.cin .panel>img{scale:1;translate:none}
+  .js .set.band p{opacity:1;scale:1;letter-spacing:.08em;transition:none}
+  .js header.title h1{translate:none;scale:1}
+}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="rays"></div><div class="dots"></div><div class="dots w"></div><div class="shade"></div></div>
 <audio id="bed" src="music.mp3" loop preload="none"></audio>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <button class="sound" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
 <main class="col">
 <header class="title">
@@ -244,58 +313,160 @@ footer p{margin:0 0 6px;max-width:40em}
 %%BODY%%
 <footer>
   <p>Draft cut. Names, town and dialogue are placeholders.</p>
-  <p>Tap the round button on a clip to pause or play it.</p>
+  <p>Each clip plays once as you reach it. Tap its round button to play it again.</p>
+  <p class="nav">%%NAV%%</p>
 </footer>
 </main>
 <script>
 (function(){
+  document.documentElement.classList.add("js");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var vids = [].slice.call(document.querySelectorAll(".vid"));
-  var soundOn = false, sb = document.getElementById("sound-toggle");
+  var bed = document.getElementById("bed"), sb = document.getElementById("sound-toggle");
+  var soundOn = false;
+
+  /* ---- music: one bed, shaped by scroll mood points and ducked right down while a clip plays ---- */
+  var BED = 0.34;
+  var MOODS = {full:[1,20000], low:[0.6,20000], quiet:[0.36,2800], muffled:[0.55,620], silent:[0,20000]};
+  var mood = "full", AC = window.AudioContext || window.webkitAudioContext, ctx = null, gain = null, lp = null, ramp = null;
+  function initAudio(){
+    if(ctx || !AC) return;
+    try{
+      ctx = new AC();
+      var src = ctx.createMediaElementSource(bed);
+      lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 20000; lp.Q.value = 0.4;
+      gain = ctx.createGain(); gain.gain.value = 0;
+      src.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
+      bed.volume = 1;
+    }catch(err){ ctx = null; gain = null; lp = null; }
+  }
+  function clipBusy(){
+    return vids.some(function(f){ var v = f.querySelector("video"); return f.classList.contains("playing") && !v.muted && !v.paused; });
+  }
+  function mix(){
+    var m = MOODS[mood] || MOODS.full, busy = clipBusy();
+    var target = soundOn ? BED * m[0] * (busy ? 0.05 : 1) : 0;
+    if(gain){
+      var t = ctx.currentTime;
+      gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(target, t, busy ? 0.22 : 0.7);
+      lp.frequency.cancelScheduledValues(t); lp.frequency.setTargetAtTime(m[1], t, 0.6);
+    } else {
+      clearInterval(ramp);
+      ramp = setInterval(function(){
+        var d = target - bed.volume, step = busy ? 0.03 : 0.012;
+        if(Math.abs(d) <= step){ bed.volume = target; clearInterval(ramp); return; }
+        bed.volume = Math.max(0, Math.min(1, bed.volume + (d > 0 ? step : -step)));
+      }, 40);
+    }
+  }
   sb.addEventListener("click", function(){
     soundOn = !soundOn;
     sb.setAttribute("aria-pressed", soundOn ? "true" : "false");
     sb.textContent = soundOn ? "Sound on" : "Sound off";
     vids.forEach(function(fig){ var v = fig.querySelector("video"); v.muted = !soundOn; v.volume = 0.9; });
-    if(soundOn){ bed.volume = BED; var bp = bed.play(); if(bp && bp.catch){ bp.catch(function(){}); } duck(); }
-    else { bed.pause(); }
+    if(soundOn){
+      initAudio();
+      if(ctx && ctx.state === "suspended"){ ctx.resume(); }
+      if(!gain){ bed.volume = 0; }
+      var bp = bed.play(); if(bp && bp.catch){ bp.catch(function(){}); }
+      mix();
+    } else {
+      mix();
+      setTimeout(function(){ if(!soundOn) bed.pause(); }, 900);
+    }
   });
-  /* music bed: loops while sound is on, and dips while a clip is playing */
-  var bed = document.getElementById("bed"), BED = 0.32, DUCK = 0.12, ramp = null;
-  function duck(){
-    var busy = vids.some(function(f){ return f.classList.contains("playing"); });
-    var target = busy ? DUCK : BED;
-    clearInterval(ramp);
-    ramp = setInterval(function(){
-      var d = target - bed.volume;
-      if(Math.abs(d) < 0.02){ bed.volume = target; clearInterval(ramp); return; }
-      bed.volume = Math.max(0, Math.min(1, bed.volume + (d > 0 ? 0.02 : -0.02)));
-    }, 40);
-  }
+
+  /* ---- clips: play through once when reached; the round button replays ---- */
   function set(fig, on){
     var v = fig.querySelector("video");
-    if(on){ v.muted = !soundOn; var p = v.play(); if(p && p.catch){ p.catch(function(){ v.muted = true; var q = v.play(); if(q && q.catch){ q.catch(function(){ fig.classList.remove("playing"); }); } }); } fig.classList.add("playing"); }
-    else { v.pause(); fig.classList.remove("playing"); }
-    if(soundOn) duck();
+    if(on){
+      if(v.ended || fig.dataset.done === "1"){ try{ v.currentTime = 0; }catch(err){} }
+      fig.dataset.done = ""; fig.classList.remove("done");
+      v.muted = !soundOn;
+      var p = v.play();
+      if(p && p.catch){ p.catch(function(){ v.muted = true; var q = v.play(); if(q && q.catch){ q.catch(function(){ fig.classList.remove("playing"); mix(); }); } }); }
+      fig.classList.add("playing");
+    } else { v.pause(); fig.classList.remove("playing"); }
+    mix();
   }
   vids.forEach(function(fig){
-    fig.dataset.user = "";
+    var v = fig.querySelector("video");
+    fig.dataset.user = ""; fig.dataset.done = "";
+    v.addEventListener("ended", function(){
+      fig.classList.remove("playing"); fig.classList.add("done"); fig.dataset.done = "1"; fig.dataset.user = ""; mix();
+    });
+    v.addEventListener("playing", mix);
     fig.querySelector(".play").addEventListener("click", function(){
-      var v = fig.querySelector("video");
-      fig.dataset.user = v.paused ? "play" : "pause";
-      set(fig, v.paused);
+      var playing = fig.classList.contains("playing") && !v.paused;
+      fig.dataset.user = playing ? "pause" : "play";
+      set(fig, !playing);
     });
   });
-  if(!("IntersectionObserver" in window)) return;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      var fig = en.target;
-      if(en.isIntersecting && en.intersectionRatio > 0.55){
-        if(!still && fig.dataset.user !== "pause") set(fig, true);
-      } else { set(fig, false); if(fig.dataset.user === "play") fig.dataset.user = ""; }
+
+  var hasIO = "IntersectionObserver" in window;
+  if(hasIO){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var fig = en.target;
+        if(en.isIntersecting && en.intersectionRatio > 0.55){
+          if(!still && fig.dataset.done !== "1" && fig.dataset.user !== "pause" && !fig.classList.contains("playing")) set(fig, true);
+        } else if(fig.classList.contains("playing")){ set(fig, false); if(fig.dataset.user === "play") fig.dataset.user = ""; }
+      });
+    }, {threshold:[0,0.55,1]});
+    vids.forEach(function(f){ io.observe(f); });
+  }
+
+  /* ---- scroll: reveal panels, float lettering, parallax wide shots, mood points, progress bar ---- */
+  var panels = [].slice.call(document.querySelectorAll(".set .panel")), bands = [].slice.call(document.querySelectorAll(".set.band"));
+  var moodMarks = [].slice.call(document.querySelectorAll("[data-mood]")), live = [];
+  var prog = document.getElementById("prog"), h1 = document.querySelector("header.title h1");
+  if(hasIO && !still){
+    panels.forEach(function(el){ el.classList.add("rv"); });
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); if(live.indexOf(en.target) < 0) live.push(en.target); }
+        else { var i = live.indexOf(en.target); if(i >= 0) live.splice(i, 1); }
+      });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:[0, 0.12]});
+    panels.concat(bands).forEach(function(el){ rio.observe(el); });
+  } else {
+    document.documentElement.classList.remove("js");
+  }
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var vh = window.innerHeight, doc = document.documentElement, max = doc.scrollHeight - vh, y = window.pageYOffset || doc.scrollTop;
+    if(prog) prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    if(h1 && !still) h1.style.setProperty("--hp", Math.max(0, Math.min(1, y / (vh * 0.8))).toFixed(3));
+    for(var i = 0; i < live.length; i++){
+      var r = live[i].getBoundingClientRect();
+      var pv = ((r.top + r.height / 2) - vh / 2) / vh;
+      live[i].style.setProperty("--p", Math.max(-1, Math.min(1, pv)).toFixed(3));
+    }
+    var m = moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full";
+    for(var j = 0; j < moodMarks.length; j++){
+      if(moodMarks[j].getBoundingClientRect().top < vh * 0.62) m = moodMarks[j].getAttribute("data-mood"); else break;
+    }
+    if(m !== mood){ mood = m; document.body.setAttribute("data-mood", m); mix(); }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; (window.requestAnimationFrame || setTimeout)(frame, 16); } }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  document.body.setAttribute("data-mood", moodMarks.length ? moodMarks[0].getAttribute("data-mood") : "full");
+  mood = document.body.getAttribute("data-mood");
+  frame();
+
+  /* ---- pointer: framed panels lean toward the cursor (mouse only) ---- */
+  if(!still && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    [].slice.call(document.querySelectorAll(".panel.framed")).forEach(function(el){
+      el.addEventListener("pointermove", function(ev){
+        var r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - 0.5, yy = (ev.clientY - r.top) / r.height - 0.5;
+        el.classList.add("tilt");
+        el.style.transform = "perspective(900px) rotateY(" + (x * 9).toFixed(2) + "deg) rotateX(" + (-yy * 9).toFixed(2) + "deg) translateZ(18px)";
+      });
+      el.addEventListener("pointerleave", function(){ el.classList.remove("tilt"); el.style.transform = ""; });
     });
-  }, {threshold:[0,0.55,1]});
-  vids.forEach(function(f){ io.observe(f); });
+  }
 })();
 </script>
 </body>
@@ -318,6 +489,12 @@ if EP in EPISODES:
     PAGE = PAGE[:a] + '<p class="log">' + log + PAGE[b:]
     a = PAGE.index('<meta name="claude:search" content="'); b = PAGE.index('">', a)
     PAGE = PAGE[:a] + '<meta name="claude:search" content="' + meta + PAGE[b:]
+_n = 1 if EP == "ep1" else int(EP[2:])
+_up = "../" if EP == "ep1" else "../../"
+_nav = f'<a href="{_up}">All episodes</a>'
+if (ROOT / f"ep{_n + 1}" / "reader").exists():
+    _nav += f'<a class="next" href="{_up}ep{_n + 1}/reader/">Next episode</a>'
+PAGE = PAGE.replace("%%NAV%%", _nav)
 (OUT / "index.html").write_text(PAGE.replace("%%BODY%%", "\n".join(body)), encoding="utf-8")
 files = sorted(OUT.iterdir())
 print(len(files), "files,", round(sum(f.stat().st_size for f in files) / 1e6, 1), "MB")
