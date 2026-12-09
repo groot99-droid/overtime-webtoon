@@ -1,0 +1,17 @@
+# 2k PNG masters (about 1.5 GB) stay on the owner's machine; the readers use 1200 px JPGs
+panels/*.png
+ep*/panels/*.png
+style_test/
+preview/
+# source photos and clip the characters were built from
+refs/
+# licensed library sound effects: only the mixed clips are shared, never the raw files
+audio/sfx/
+ep*/audio/sfx/
+audio/tmp/
+ep*/audio/tmp/
+# signed or account-specific download links
+**/urls.tsv
+**/sfx*.tsv
+__pycache__/
+*.pyc
