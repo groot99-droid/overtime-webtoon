@@ -1,0 +1,51 @@
+"""OVERTIME season 2, episode 1 "Stonks Only Go Up" lettering, v1 (2026-12-09).
+Imported by build_reader.py when run with `ep6` (season 2 episodes are ep6 to ep10 on disk).
+
+Same item format as lettering.py. Positions were placed from contact-sheet thumbnails,
+then checked in the browser.
+"""
+C, S, X = "cap", "say", "sfx"
+
+SETS = [
+    ("band", "Season two"),
+    ("cin", [("0.1", [(C, "tl", "Mill Falls. Four days after Monday.")])]),
+    ("grid", [("0.2a", [(S, "bl", "…no.")]),
+              ("0.2b", [(S, "br", "Stop that.")])]),
+    ("vid", [("0.3v", [(C, "tl", "It did not stop that.")])]),
+    ("cin", [("1.1", [(C, "tl", "That same morning, the mill had new owners.")])]),
+    ("grid", [("1.2a", [(C, "tl", "Three hundred jobs. One overnight memo.")]),
+              ("1.2b", [(C, "bl", "Inside, nobody was late. Nobody was anybody.")]),
+              ("1.2c", [(S, "tl", "They can't just do that.")])]),
+    ("grid", [("1.3a", [(C, "tr", "It laid a clean bead first time. Every time.")]),
+              ("1.3b", [(C, "br", "Cal had needed thirty-one tries.")])]),
+    ("vid", [("2.1v", [(C, "tl", "Then a car arrived that was worth more than the street.")])]),
+    ("grid", [("2.2a", [(S, "bc", "…Is that an orangutan?")]),
+              ("2.2b", [(S, "bl", "Good morning. Dr. Orang. I buttle.")]),
+              ("2.2c", [(C, "bl", "Three offers of employment. Hand delivered.")])]),
+    ("grid", [("2.3a", [(S, "br", "“Vice Wizard of Glowing Things.” Triple pay.")]),
+              ("2.3b", [(S, "bl", "Mine just says “Lift.”")])]),
+    ("cin", [("2.4", [(S, "tc", "We'll pass.")])]),
+    ("grid", [("2.5a", [(S, "tl", "Good day.")]),
+              ("2.5b", [(C, "tl", "He had seen what he came to see.")])]),
+    ("cin", [("3.1", [(C, "tl", "Somewhere with a better view.")])]),
+    ("grid", [("3.2a", [(S, "bl", "Did they sign?")]),
+              ("3.2b", []),
+              ("3.2c", [(S, "tl", "They declined, sir.")])]),
+    ("vid", [("3.3v", [(S, "tc", "Good. I do so hate paying salaries.")])]),
+    ("grid", [("3.4a", [(S, "bl", "General. They're coming to you.")]),
+              ("3.4b", [(S, "bl", "Stonks only go up.")])]),
+    ("cin", [("4.1", [(C, "tl", "Friday. Same table.")])]),
+    ("grid", [("4.2a", [(S, "tl", "It isn't pointing north.")]),
+              ("4.2b", [(C, "bl", "Two thousand miles. Give or take a desert.")]),
+              ("4.2c", [(S, "bl", "Can we keep it?")])]),
+    ("grid", [("4.3a", [(C, "tr", "Nobody in Mill Falls was hiring anyway.")]),
+              ("4.3b", [(C, "tl", "He left the sign blank.")])]),
+    ("cin", [("5.1", [(C, "tl", "Saturday, 6 AM. One truck, three men, no plan.")])]),
+    ("grid", [("5.2a", [(S, "bc", "I called the window.")]),
+              ("5.2b", [(C, "bl", "It never once pointed back.")])]),
+    ("vid", [("5.3v", [(C, "tl", "West.")])]),
+    ("cin", [("5.4", [(C, "tr", "They were expected.")])]),
+    ("grid", [("5.5a", []),
+              ("5.5b", [(S, "bl", "Three civilians in a farm truck. Send everything.")])]),
+    ("band", "End of episode 1"),
+]

@@ -15,3 +15,7 @@ ep*/audio/tmp/
 **/sfx*.tsv
 __pycache__/
 *.pyc
+
+# local secrets: never commit
+.env
+.env.*

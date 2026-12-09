@@ -123,8 +123,9 @@ MOODS = {
     "ep3": {"0": "low", "1": "muffled", "2": "low", "3": "full", "5": "muffled", "6": "full", "7": "quiet"},
     "ep4": {"0": "muffled", "1": "full", "2": "low", "3": "full", "4": "low", "5": "full", "6": "low", "7": "full"},
     "ep5": {"0": "full", "1": "low", "3": "muffled", "4": "full", "6": "low", "7": "low"},
+    "ep6": {"0": "quiet", "1": "low", "2": "full", "3": "muffled", "4": "low", "5": "full"},
 }.get(EP, {})
-FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}}.get(EP, {})
+FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}}.get(EP, {})
 _last_mood = [None]
 
 
@@ -481,6 +482,8 @@ EPISODES = {
             "OVERTIME Episode 4 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. Locked in cells, a welder, a scientist and a gym trainer each remember failing as teenagers and the person who taught them to try again, then a glowing crystal gives them a second chance. Also called a web comic or motion comic."),
     "ep5": ("5", "Three friends from Mill Falls get out of their cells with a glowing alien crystal and one more try at the man who wants to be king of Earth. This time they try it together. Scroll down to read. Clips play by themselves as you reach them. Tap “Sound off” to hear the music.",
             "OVERTIME Episode 5 is a vertical-scroll webtoon and the season finale. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. A welder, a scientist and a gym trainer break out of their cells with new powers, interrupt an armoured villain crowning himself on live television, beat him by working together, and go back to work on Monday. Also called a web comic or motion comic."),
+    "ep6": ("1 · Season 2", "The mill is automated overnight, an orangutan in a tailcoat arrives with three job offers, and a weld on Cal's bench starts pointing west. Scroll down to read. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
+            "OVERTIME season 2 episode 1 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. A billionaire with a mannequin head automates a mill town, his orangutan butler offers three friends jobs, and a glowing weld leads them west toward a desert where an elephant general is waiting. Also called a web comic or motion comic."),
 }
 if EP in EPISODES:
     num, log, meta = EPISODES[EP]
