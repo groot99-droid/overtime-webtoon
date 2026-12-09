@@ -136,8 +136,10 @@ MOODS = {
     "ep8": {"0": "a:full", "2": "a:low", "3": "b:full", "4": "c:full", "5": "d:full", "6": "d:low"},
     # ep9 tracks: a the citadel, b the flashbacks, c the build, d the power-up
     "ep9": {"0": "a:full", "1": "a:low", "2": "a:full", "3": "b:full", "4": "b:full", "5": "b:full", "6": "c:full"},
+    # ep10 tracks: a the brawl, b the General and the butler, c the boss, d letting go, e the epilogue
+    "ep10": {"0": "a:full", "1": "a:full", "2": "b:full", "3": "b:low", "4": "c:full", "5": "c:full", "6": "e:full"},
 }.get(EP, {})
-FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}, "ep9": {"3.4a": "b:muffled", "4.4a": "b:muffled", "5.4a": "b:muffled", "6.6m": "d:full"}}.get(EP, {})
+FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}, "ep9": {"3.4a": "b:muffled", "4.4a": "b:muffled", "5.4a": "b:muffled", "6.6m": "d:full"}, "ep10": {"5.2a": "d:full", "5.6v": "d:low", "6.7m": "e:low"}}.get(EP, {})
 _last_mood = [None]
 
 
@@ -546,6 +548,8 @@ EPISODES = {
             "OVERTIME season 2 episode 3 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends beat a private army in a desert, lose to and then beat an elephant general, are drugged by his orangutan butler's tea, and wake up at a golden citadel. Also called a web comic or motion comic."),
     "ep9": ("4 · Season 2", "Handcuffs, a marble staircase and a list with their home town at the top. Then three memories, and something gold. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
             "OVERTIME season 2 episode 4 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three captured friends learn their home town is first on a billionaire's liquidation list, remember the people who made them, and break their chains in a burst of golden power. Also called a web comic or motion comic."),
+    "ep10": ("5 · Season 2 finale", "Three welders of fate against an army, an elephant, a butler and a billionaire the size of a building. The answer to the riddle is not what he thinks. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
+            "OVERTIME season 2 episode 5 is a vertical-scroll webtoon and the season finale. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends with golden powers fight an army, an elephant general, an orangutan butler and a giant billionaire, win by giving their power away, and go home to Mill Falls. Also called a web comic or motion comic."),
 }
 if EP in EPISODES:
     num, log, meta = EPISODES[EP]
@@ -561,7 +565,7 @@ if (ROOT / f"ep{_n + 1}" / "reader").exists():
     _nav += f'<a class="next" href="{_up}ep{_n + 1}/reader/">Next episode</a>'
 PAGE = PAGE.replace("%%NAV%%", _nav)
 _beds = '<audio id="bed" class="bed" data-track="a" src="music.mp3" loop preload="none"></audio>'
-for _k in "bcd":
+for _k in "bcde":
     if (OUT / f"music_{_k}.mp3").exists():
         _beds += f'\n<audio class="bed" data-track="{_k}" src="music_{_k}.mp3" loop preload="none"></audio>'
 PAGE = PAGE.replace("%%BEDS%%", _beds)
