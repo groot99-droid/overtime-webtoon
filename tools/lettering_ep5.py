@@ -41,7 +41,7 @@ SETS = [
     ("cin", [("6.1", [(S, "tc", "…is that thing still on?")])]),
     ("grid", [("6.2a", [(X, "tl", "YEEEAAAH!")]),
               ("6.2b", []),
-              ("6.2c", [(S, "bc", "Hi Mum!")])]),
+              ("6.2c", [(S, "bc", "Hi Mom!")])]),
     ("cin", [("7.1", [(S, "bc", "Careful with him. He's an antique now.")])]),
     ("grid", [("7.2a", [(S, "tc", "The crystal, Mr Marchetti.")]),
               ("7.2b", [(S, "bl", "I did say don't ask.")])]),

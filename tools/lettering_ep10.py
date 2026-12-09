@@ -63,7 +63,7 @@ SETS = [
               ("6.2c", [(C, "bl", "The kid was first in. He still is.")])]),
     ("cin", [("6.3m", [(C, "bl", "Friday. Five o'clock.")])]),
     ("grid", [("6.4a", [(C, "bl", "5:01.")]),
-              ("6.4b", [(S, "bl", "Same time tomorrow?")])]),
+              ("6.4b", [(S, "bl", "Same time next Friday?")])]),
     ("cin", [("6.5", [(S, "bc", "I buttle, gentlemen. References enclosed.")])]),
     ("vid", [("6.6v", [(S, "tl", "To overtime.")])]),
     ("cin", [("6.7m", [(C, "tl", "Spent, it came back.")])]),

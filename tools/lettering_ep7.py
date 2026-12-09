@@ -39,7 +39,7 @@ SETS = [
     ("grid", [("4.2a", [(S, "bc", "Of course.")]),
               ("4.2b", [(S, "bl", "Earl Grey? You look parched.")]),
               ("4.2c", [])]),
-    ("grid", [("4.3a", [(S, "tl", "A riddle in five parts. I have four.")]),
+    ("grid", [("4.3a", [(S, "tl", "A riddle. I have most of it.")]),
               ("4.3b", [(C, "bl", "For an hour they were just two nerds.")])]),
     ("cin", [("4.4m", [(C, "tl", "He already knew which way it turned.")])]),
     ("grid", [("4.5a", [(S, "bl", "Nobody's that helpful for free.")]),
