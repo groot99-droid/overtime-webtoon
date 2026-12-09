@@ -134,8 +134,10 @@ MOODS = {
     "ep7": {"0": "a:full", "1": "a:low", "2": "b:full", "3": "c:low", "4": "c:full", "6": "d:low"},
     # ep8 tracks: a the brawl, b the General, c the comeback, d the lullaby
     "ep8": {"0": "a:full", "2": "a:low", "3": "b:full", "4": "c:full", "5": "d:full", "6": "d:low"},
+    # ep9 tracks: a the citadel, b the flashbacks, c the build, d the power-up
+    "ep9": {"0": "a:full", "1": "a:low", "2": "a:full", "3": "b:full", "4": "b:full", "5": "b:full", "6": "c:full"},
 }.get(EP, {})
-FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}}.get(EP, {})
+FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}, "ep9": {"3.4a": "b:muffled", "4.4a": "b:muffled", "5.4a": "b:muffled", "6.6m": "d:full"}}.get(EP, {})
 _last_mood = [None]
 
 
@@ -542,6 +544,8 @@ EPISODES = {
             "OVERTIME season 2 episode 2 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends cross a desert of giant geometric stones, solve a riddle with an orangutan butler, see a floating crystal octahedron, and are surrounded by an elephant general's army. Also called a web comic or motion comic."),
     "ep8": ("3 · Season 2", "Three friends against an army, then against an elephant with a sabre, then against a cup of tea. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
             "OVERTIME season 2 episode 3 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends beat a private army in a desert, lose to and then beat an elephant general, are drugged by his orangutan butler's tea, and wake up at a golden citadel. Also called a web comic or motion comic."),
+    "ep9": ("4 · Season 2", "Handcuffs, a marble staircase and a list with their home town at the top. Then three memories, and something gold. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
+            "OVERTIME season 2 episode 4 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three captured friends learn their home town is first on a billionaire's liquidation list, remember the people who made them, and break their chains in a burst of golden power. Also called a web comic or motion comic."),
 }
 if EP in EPISODES:
     num, log, meta = EPISODES[EP]
