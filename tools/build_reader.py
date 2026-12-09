@@ -132,6 +132,8 @@ MOODS = {
     "ep6": {"0": "quiet", "1": "low", "2": "full", "3": "muffled", "4": "low", "5": "full"},
     # ep7 has four music tracks: a desert trek, b campfire, c the pillars, d the army
     "ep7": {"0": "a:full", "1": "a:low", "2": "b:full", "3": "c:low", "4": "c:full", "6": "d:low"},
+    # ep8 tracks: a the brawl, b the General, c the comeback, d the lullaby
+    "ep8": {"0": "a:full", "2": "a:low", "3": "b:full", "4": "c:full", "5": "d:full", "6": "d:low"},
 }.get(EP, {})
 FRAME_MOODS = {"ep5": {"7.6": "muffled"}, "ep3": {"7.3v": "silent"}, "ep6": {"5.4": "muffled"}, "ep7": {"6.3m": "d:full"}}.get(EP, {})
 _last_mood = [None]
@@ -538,6 +540,8 @@ EPISODES = {
             "OVERTIME season 2 episode 1 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects, and short video clips play as they come into view, with music once you tap the sound button. A billionaire with a mannequin head automates a mill town, his orangutan butler offers three friends jobs, and a glowing weld leads them west toward a desert where an elephant general is waiting. Also called a web comic or motion comic."),
     "ep7": ("2 · Season 2", "The weld leads three friends into a desert of giant stone shapes, a riddle carved into pillars, and a butler who is far too helpful. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
             "OVERTIME season 2 episode 2 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends cross a desert of giant geometric stones, solve a riddle with an orangutan butler, see a floating crystal octahedron, and are surrounded by an elephant general's army. Also called a web comic or motion comic."),
+    "ep8": ("3 · Season 2", "Three friends against an army, then against an elephant with a sabre, then against a cup of tea. Scroll down to read. Some panels move. Each clip plays once as you reach it. Tap “Sound off” to hear the music.",
+            "OVERTIME season 2 episode 3 is a vertical-scroll webtoon. You scroll down through photoreal comic panels with captions, speech balloons and sound effects; some panels move, short video clips play as they come into view, and the music changes with the scene once you tap the sound button. Three friends beat a private army in a desert, lose to and then beat an elephant general, are drugged by his orangutan butler's tea, and wake up at a golden citadel. Also called a web comic or motion comic."),
 }
 if EP in EPISODES:
     num, log, meta = EPISODES[EP]

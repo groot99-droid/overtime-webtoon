@@ -19,3 +19,6 @@ __pycache__/
 # local secrets: never commit
 .env
 .env.*
+
+# untrimmed renders kept only on the owner's machine
+**/*_full.mp4
